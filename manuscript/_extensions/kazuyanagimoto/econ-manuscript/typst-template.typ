@@ -66,6 +66,12 @@
   show math.equation: set text(font: mathfont) if mathfont != none
   show raw: set text(font: codefont) if codefont != none
 
+  // Leave a clear gap between a figure or table (including its notes) and the
+  // body text that follows. The body paragraph spacing alone is as large as the
+  // line gap, so without this the notes read as part of the next paragraph.
+  show figure.where(kind: "quarto-float-fig"): set block(below: 2em)
+  show figure.where(kind: "quarto-float-tbl"): set block(below: 2em)
+
   // Footnote separator: match LaTeX's \footnoterule (0.4 of the text width,
   // 0.4pt thick) instead of Typst's default short 30% rule.
   set footnote.entry(separator: line(length: 40%, stroke: 0.4pt))
